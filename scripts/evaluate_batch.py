@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from scripts.calibration import compute_top_label_calibration, plot_top_label_calibration
 from src.controller.real_data_loader import RealDataLoader, TransientRecord
 from src.model.dtos import VALID_STATES
 from src.model.transient_model import TransientModel
@@ -394,6 +395,7 @@ def run_evaluation(
     y_true: List[str] = []
     y_pred: List[str] = []
     brier_scores: List[float] = []
+    confidences: List[float] = []
     prediction_details: List[Dict[str, Any]] = []
     obs_counts: List[int] = []
 
@@ -402,6 +404,7 @@ def run_evaluation(
         result = model.inferir(rec.alert)
         y_true.append(rec.true_class)
         y_pred.append(result.clase_predicha)
+        confidences.append(result.confianza)
         obs_counts.append(len(rec.alert.to_evidence_dict()))
 
         # Brier Score multiclase: sum_c (p_c - y_c)^2
@@ -452,6 +455,18 @@ def run_evaluation(
     ea_fig = figures_dir / f"explaining_away_dust_analysis{output_suffix}.png"
     plot_confusion_matrix(cm_raw, cm_norm, CLASSES, cm_fig)
     plot_explaining_away_summary(ea_analysis, ea_fig)
+
+    calibration = compute_top_label_calibration(
+        confidences, [yt == yp for yt, yp in zip(y_true, y_pred)]
+    )
+    calibration["dataset"] = dataset_path.name
+    calibration_file = reports_dir / f"calibration_metrics{output_suffix}.json"
+    with calibration_file.open("w", encoding="utf-8") as fh:
+        json.dump(calibration, fh, indent=4, ensure_ascii=False)
+    plot_top_label_calibration(
+        calibration, figures_dir / f"calibration_reliability{output_suffix}.png",
+        dataset_path.stem,
+    )
 
     logger.info(
         "Benchmarking completado | Accuracy=%.4f | Brier=%.4f | Reporte=%s",

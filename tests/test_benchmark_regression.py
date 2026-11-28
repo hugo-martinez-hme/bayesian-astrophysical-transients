@@ -1,5 +1,6 @@
 """Reproduce both frozen benchmarks without modifying repository artifacts."""
 
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -30,6 +31,11 @@ class TestBenchmarkRegression(unittest.TestCase):
                         dataset_path=dataset, config_path=ROOT / "config.json",
                         allow_missing_sensors=partial, output_suffix="_real" if partial else "",
                     )
+                    suffix = "_real" if partial else ""
+                    calibration = json.loads(
+                        Path(f"reports/calibration_metrics{suffix}.json").read_text(encoding="utf-8")
+                    )
+                    self.assertTrue(Path(f"docs/figures/calibration_reliability{suffix}.png").is_file())
                 finally:
                     os.chdir(previous)
                 self.assertEqual(report["n_evaluated"], n)
@@ -38,3 +44,8 @@ class TestBenchmarkRegression(unittest.TestCase):
                 self.assertAlmostEqual(report["classification_metrics"]["macro_avg"]["f1_score"], f1, places=4)
                 self.assertAlmostEqual(report["multiclass_brier_score"], brier, places=4)
                 self.assertEqual(report["confusion_matrix_raw"], matrix)
+                self.assertEqual(calibration["n_evaluated"], n)
+                self.assertEqual(sum(b["count"] for b in calibration["bins"]), n)
+                self.assertAlmostEqual(calibration["accuracy"], accuracy, places=4)
+                self.assertGreaterEqual(calibration["expected_calibration_error"], 0.0)
+                self.assertLessEqual(calibration["expected_calibration_error"], 1.0)

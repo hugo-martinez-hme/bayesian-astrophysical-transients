@@ -1,4 +1,7 @@
 {
+    "dataset": "data/validation_set.csv",
+    "allow_missing_sensors": false,
+    "mean_observed_sensors": 5.89,
     "n_evaluated": 300,
     "classes": [
         "SN_Ia",
