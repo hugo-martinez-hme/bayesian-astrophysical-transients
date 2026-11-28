@@ -1,152 +1,187 @@
-# RAIN: Diagnóstico Automatizado de Eventos Transitorios en Astrofísica
+# Diagnóstico bayesiano de transitorios astrofísicos
 
-Sistema experto probabilístico basado en una **Red Bayesiana Causal de 12 nodos** para clasificar eventos transitorios astronómicos a partir de alertas telescópicas bajo incertidumbre, evidencia parcial y extinción por polvo interestelar.
+Sistema probabilístico que clasifica alertas astronómicas mediante una **red bayesiana causal de 12 nodos y 18 aristas**. A partir de las observaciones disponibles, estima la probabilidad de cada clase, infiere propiedades físicas latentes y recomienda qué medir a continuación para reducir la incertidumbre del diagnóstico.
 
-Desarrollado para la asignatura **Razonamiento con Incertidumbre (RAIN)** del Grado en Inteligencia Artificial (Universidade de Vigo) por **Anxo Grandal Lama** y **Hugo Martínez Estévez**.
+El sistema se ha evaluado en un benchmark sintético con ruido instrumental y en un catálogo de **185 objetos reales**, con una media de **2,93 observables disponibles de un total de siete**.
 
----
+Proyecto de **Anxo Grandal Lama** y **Hugo Martínez Estévez** para la asignatura **Razonamiento con Incertidumbre (RAIN)** del Grado en Inteligencia Artificial de la **Universidade de Vigo**.
 
-## Características Principales
+## Modelo y diagnóstico
 
-* **Clasificación Probabilística Exacta (`pgmpy` + `VariableElimination`):** Diagnóstico sobre cuatro clases astrofísicas (`SN_Ia`, `SN_II`, `AGN` y `Variable_Estelar`) a partir de evidencia parcial o completa.
-* **Modelado Causal del *Explaining Away*:** Incorpora dos colisionadores fotométricos (*estructuras en V*) acoplados a la variable latente `Extincion_Polvo`, permitiendo distinguir si un transitorio rojo y débil es intrínsecamente frío/tenue o una supernova luminosa oscurecida por polvo galáctico.
-* **Inferencia Explicativa de Física Latente:** Estima las distribuciones posteriores de variables no observadas directamente (`Extincion_Polvo`, `Temperatura_Intrinseca`, `Luminosidad_Pico` y `Velocidad_Expansion`).
-* **Planificación Activa de Observaciones:** Calcula la Entropía de Shannon $H(T \mid E)$ y la Ganancia de Información esperada $IG(T; X_i \mid E)$ para recomendar qué instrumento o seguimiento telescópico reduce más la incertidumbre.
-* **Discretización Dinámica e Ingesta Masiva:** Transformación física parametrizable mediante `config.json` o percentiles empíricos del catálogo, con conversión astrofísica flujo-luminosidad $L_X = 4\pi d_L(z)^2 F_X$ y validación estricta de esquemas CSV (`RealDataLoader`).
-* **Interfaz Dual (CLI + Dashboard Web):** Ejecutable tanto por terminal interactiva (`main.py`) como a través de una interfaz visual web (`src/view/dashboard.py`).
+La clase objetivo es `Tipo_Transitorio`. Sus cuatro estados son `SN_Ia` (supernova de tipo Ia), `SN_II` (supernova de tipo II), `AGN` (núcleo galáctico activo) y `Variable_Estelar`.
 
----
+| Grupo | Variables del DAG |
+| --- | --- |
+| Contexto galáctico | `Galaxia_Anfitriona`, `Ubicacion_Galactica` |
+| Clase objetivo | `Tipo_Transitorio` |
+| Física intrínseca y medio | `Temperatura_Intrinseca`, `Luminosidad_Pico`, `Velocidad_Expansion`, `Extincion_Polvo` |
+| Observables instrumentales | `Color_Observado`, `Magnitud_Aparente`, `Emision_RayosX`, `Anchura_Lineas`, `Forma_Curva_Luz` |
 
-## Topología Causal del Modelo (DAG de 12 Nodos y 18 Aristas)
+Los dos nodos de contexto y los cinco observables instrumentales forman las siete posibles entradas de evidencia. El motor utiliza `VariableElimination` de pgmpy para calcular la distribución posterior de la clase y de los nodos físicos a partir del subconjunto observado. Los valores ausentes se marginalizan durante la inferencia.
 
-El modelo organiza las variables en **4 estratos causales**:
+### Ambigüedad fotométrica y *explaining away*
 
-1. **Contexto Galáctico:** `Galaxia_Anfitriona`, `Ubicacion_Galactica`.
-2. **Transitorio Objetivo:** `Tipo_Transitorio` $\in \{\text{SN\_Ia}, \text{SN\_II}, \text{AGN}, \text{Variable\_Estelar}\}$.
-3. **Física Interna Latente y Medio Local:** `Extincion_Polvo`, `Temperatura_Intrinseca`, `Luminosidad_Pico`, `Velocidad_Expansion`.
-4. **Observables Instrumentales:** `Color_Observado`, `Magnitud_Aparente`, `Emision_RayosX`, `Anchura_Lineas`, `Forma_Curva_Luz`.
+Un color rojo puede ser compatible tanto con una temperatura intrínseca baja como con una extinción elevada. De manera análoga, una fuente débil puede tener baja luminosidad intrínseca o estar oscurecida por polvo. El modelo representa estas explicaciones mediante dos colisionadores:
 
-Colisionadores fotométricos clave especificados en las CPTs del Anexo A:
+| Observable compartido | Estructura causal |
+| --- | --- |
+| Color | `Temperatura_Intrinseca` → `Color_Observado` ← `Extincion_Polvo` |
+| Magnitud | `Luminosidad_Pico` → `Magnitud_Aparente` ← `Extincion_Polvo` |
 
-$$\text{Temperatura\_Intrinseca} \longrightarrow \text{Color\_Observado} \longleftarrow \text{Extincion\_Polvo}$$
-$$\text{Luminosidad\_Pico} \longrightarrow \text{Magnitud\_Aparente} \longleftarrow \text{Extincion\_Polvo}$$
+A fotometría fija, aportar evidencia sobre el polvo puede cambiar la probabilidad posterior de las propiedades intrínsecas. Por ejemplo, una extinción elevada hace más plausible que una fuente tenue sea intrínsecamente luminosa.
 
----
+### Planificación de la siguiente observación
 
-## Arquitectura del Proyecto (Patrón MVC)
+Sea $T$ la clase del objeto, $e$ la evidencia ya disponible y $X_i$ un observable pendiente. El planificador compara la incertidumbre actual con la entropía posterior esperada tras medir cada observable:
+
+$$
+\operatorname{IG}(X_i \mid e) = H(T \mid e) - \sum_x P(X_i=x \mid e)\,H(T \mid e, X_i=x).
+$$
+
+La suma recorre los posibles resultados de la medición. Con logaritmos en base dos, la ganancia se expresa en bits. El sistema recomienda el observable con mayor reducción esperada de entropía. El resultado del diagnóstico expone estas ganancias en el campo `ganancia_info_ig`.
+
+## Datos e ingesta
+
+El benchmark sintético introduce ruido instrumental, distintos grados de extinción y evidencia parcial. El catálogo real integra **ZTF Bright Transient Survey** (Caltech), **ALeRCE** (ZTF), **ESA XMM-Newton** mediante TAP (`xsa.v_epic_source_cat`), **SDSS DR18 SkyServer** y **NASA/IPAC IRSA Galactic Dust**. El ETL se ejecutó con semilla 42 y un objetivo de 50 objetos por clase.
+
+| Clase | Objetos reales |
+| --- | ---: |
+| `SN_Ia` | 50 |
+| `SN_II` | 50 |
+| `Variable_Estelar` | 50 |
+| `AGN` | 35 |
+| **Total** | **185** |
+
+El CSV congelado y sus metadatos permiten repetir la evaluación real sin consultar los servicios externos. El cargador admite umbrales de discretización configurables en `config.json` o basados en percentiles empíricos. Para la conversión de flujo de rayos X a luminosidad utiliza
+
+$$
+L_X = 4\pi\,d_L(z)^2\,F_X,
+$$
+
+donde $F_X$ es el flujo observado y $d_L(z)$ es la distancia de luminosidad al corrimiento al rojo $z$. Si el flujo se expresa en erg por segundo y centímetro cuadrado y la distancia en centímetros, la luminosidad se obtiene en erg por segundo.
+
+Por defecto, `RealDataLoader` aplica validación estricta. La evaluación real activa `allow_missing_sensors=True` para admitir medidas ausentes sin imputarlas. Los valores presentes deben ser válidos y finitos.
+
+## Estructura del proyecto
+
+Las rutas son relativas a la raíz del repositorio (`.`).
 
 ```text
-transitorios/
-├── .streamlit/
-│   └── config.toml                      # Tema oscuro astronómico y telemetría desactivada
-├── config.json                          # Umbrales físicos configurables y modo percentiles
+.
+├── .streamlit/config.toml
+├── config.json
 ├── data/
-│   ├── casos_prueba.json                # Casos de prueba oficiales CP-01 a CP-04
-│   └── validation_set.csv               # Catálogo de validación por lotes (120 objetos)
+│   ├── casos_prueba.json
+│   ├── validation_set.csv
+│   ├── real_ztf_catalog.csv
+│   └── real_ztf_catalog_metadata.json
 ├── docs/
 │   ├── Entrega_Arquitectura_transitorios_astrofisicos.pdf
 │   ├── diseno_arquitectura_variables.md
 │   └── figures/
 │       ├── confusion_matrix_normalized.png
-│       └── explaining_away_dust_analysis.png
+│       ├── confusion_matrix_normalized_real.png
+│       ├── explaining_away_dust_analysis.png
+│       └── explaining_away_dust_analysis_real.png
 ├── reports/
-│   └── evaluation_metrics.json          # Métricas de clasificación, Brier Score y auditoría EA
+│   ├── evaluation_metrics.json
+│   └── evaluation_metrics_real.json
 ├── scripts/
-│   └── evaluate_batch.py                # Pipeline de benchmarking masivo y generación de figuras
+│   ├── evaluate_batch.py
+│   └── fetch_real_catalog.py
 ├── src/
-│   ├── model/
-│   │   ├── dtos.py                      # AstronomicalAlert, DiagnosisResult y DiscretizationConfig
-│   │   └── transient_model.py           # DAG causal, 12 CPTs exactas, VariableElimination e IG
-│   ├── controller/
-│   │   ├── diagnosis_controller.py      # Orquestador MVC de flujos CLI y lotes JSON
-│   │   └── real_data_loader.py          # Ingesta robusta de CSVs con validación y logging
-│   └── view/
-│       ├── console_view.py              # Vista interactiva por terminal (CLI)
-│       └── dashboard.py                 # Vista visual interactiva en Streamlit
+│   ├── model/          # transient_model.py y dtos.py
+│   ├── controller/     # diagnosis_controller.py y real_data_loader.py
+│   └── view/           # console_view.py y dashboard.py
 ├── tests/
-│   ├── test_rain.py                     # Concordancia arquitectónica, DAG y casos CP-01 a CP-04
-│   └── test_real_data.py                # Ingesta CSV, discretización dinámica y estabilidad pgmpy
-├── main.py                              # Punto de entrada de la interfaz CLI
-├── verificar_modelo.py                  # Verificación rápida de CP-01 a CP-04
-└── requirements.txt                     # Dependencias Python del proyecto
+│   ├── test_rain.py
+│   └── test_real_data.py
+├── main.py
+├── verificar_modelo.py
+└── requirements.txt
 ```
-
----
 
 ## Instalación
 
-Requiere **Python 3.11+**. Se recomienda utilizar un entorno virtual aislado:
+Requiere **Python 3.11 o posterior**. Para una instalación nueva:
 
 ```bash
-git clone git@github.com:hugo-martinez-hme/transitorios.git
-cd transitorios
+git clone https://github.com/hugo-martinez-hme/bayesian-astrophysical-transients.git
+cd bayesian-astrophysical-transients
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
----
+Para una copia existente, abre una terminal en la raíz del proyecto y activa el entorno con `source .venv/bin/activate`.
 
-## Guía de Ejecución
+## Ejecución
 
-Con el entorno virtual activado (`source .venv/bin/activate`):
+Ejecuta las órdenes desde la raíz del repositorio con el entorno virtual activo.
 
-### 1. Interfaz Visual Interactiva (Dashboard Web)
+**Interfaz web (Streamlit)**
+
 ```bash
-PYTHONPATH=. python3 -m streamlit run src/view/dashboard.py
+PYTHONPATH=. python -m streamlit run src/view/dashboard.py
 ```
 
-### 2. Interfaz Interactiva de Consola (CLI)
+**Interfaz de consola**
+
 ```bash
-python3 main.py
+PYTHONPATH=. python main.py
 ```
 
-### 3. Pipeline de Evaluación Masiva y Auditoría de *Explaining Away*
-Ejecuta inferencia exacta sobre `data/validation_set.csv`, exporta `reports/evaluation_metrics.json` y actualiza los gráficos en `docs/figures/`:
+**Evaluación sintética y real**
+
 ```bash
-PYTHONPATH=. python3 scripts/evaluate_batch.py
+PYTHONPATH=. python scripts/evaluate_batch.py
+PYTHONPATH=. python scripts/evaluate_batch.py --real
 ```
 
-### 4. Verificación de Casos Oficiales (CP-01 a CP-04)
+La primera orden evalúa `data/validation_set.csv`. La segunda utiliza `data/real_ztf_catalog.csv`. Cada ejecución guarda sus métricas en `reports/` y sus figuras en `docs/figures/`. Los archivos de evaluación real llevan el sufijo `_real`.
+
+**Casos oficiales y suite de pruebas**
+
 ```bash
-python3 verificar_modelo.py
+PYTHONPATH=. python verificar_modelo.py
+PYTHONPATH=. python -m unittest discover -s tests -v
 ```
 
-### 5. Suite Completa de Tests Unitarios e Integración (9 tests)
-```bash
-PYTHONPATH=. python3 -m unittest discover -s tests -v
-```
+Los casos oficiales abarcan CP-01 a CP-04. La suite incluye una prueba de regresión que verifica el rechazo de datos corruptos al habilitar la evidencia parcial.
 
----
+## Evaluación y resultados
 
-## Resultados de Validación y Auditoría Probabilística
+| Métrica | Benchmark sintético | Catálogo real |
+| --- | ---: | ---: |
+| Exactitud global | 0,7767 | 0,5946 |
+| F1 macro | 0,7830 | 0,5263 |
+| Brier multiclase | 0,3552 | 0,5175 |
 
-Sobre el conjunto de validación realista de 300 transitorios con ruido instrumental y evidencia parcial (`data/validation_set.csv`, 75 objetos por clase distribuidos equitativamente en polvo `Baja`, `Moderada` y `Severa`):
+La exactitud resume la proporción de aciertos. El F1 macro asigna el mismo peso a cada clase. El Brier evalúa el vector completo de probabilidades predichas y mejora al disminuir. Con cuatro clases y la suma de errores cuadrados por objeto, una predicción uniforme obtiene 0,7500.
 
-| Métrica | Valor |
-| :--- | :---: |
-| **Accuracy Global** | `0.7767` |
-| **F1-Score Macro** | `0.7830` |
-| **Brier Score Multiclase** *(referencia uniforme: `0.7500`)* | `0.3552` |
-| **Accuracy por severidad de polvo (Baja $\to$ Moderada $\to$ Severa)** | `0.82` $\to$ `0.79` $\to$ `0.72` |
-| **Entropía Posterior Media (Baja $\to$ Moderada $\to$ Severa)** | `0.60` $\to$ `0.64` $\to$ `0.76` bits |
-| **$P(\text{Polvo}=\text{Severa} \mid E)$ inferida (Baja $\to$ Moderada $\to$ Severa)** | `0.1213` $\to$ `0.2329` $\to$ `0.6643` |
-| **Contrafactual $\Delta P(\text{Temperatura}=\text{Alta})$ (Severa vs. Baja)** | `+0.4572` |
-| **Contrafactual $\Delta P(\text{Luminosidad}=\text{Muy\_Alta})$ (Severa vs. Baja)** | `+0.4029` |
-| **Contrafactual $\Delta P(\text{Tipo}=\text{SN\_Ia})$ (Severa vs. Baja)** | `+0.0787` |
+En el catálogo real, **48 de las 50 estrellas variables se clasificaron como AGN**. En esos 48 casos, el planificador priorizó la ubicación galáctica o la emisión de rayos X. Esa recomendación cuantifica el valor esperado de la medida dentro del modelo. Determinar cuántos diagnósticos cambiarían requiere incorporar el resultado de la observación.
 
-### Visualizaciones Generadas
+### Auditoría del polvo
 
-<p align="center">
-  <img src="docs/figures/confusion_matrix_normalized.png" width="48%" alt="Matriz de confusión normalizada" />
-  <img src="docs/figures/explaining_away_dust_analysis.png" width="48%" alt="Análisis de impacto del polvo interestelar" />
-</p>
+| Medida por grupo de extinción | Baja | Moderada | Severa |
+| --- | ---: | ---: | ---: |
+| Exactitud en el benchmark sintético | 0,82 | 0,79 | 0,72 |
+| Entropía posterior media de la clase, sintético (bits) | 0,60 | 0,64 | 0,76 |
+| Entropía posterior media de la clase, real (bits) | 0,96 | 1,00 | 1,30 |
+| Probabilidad posterior media de extinción severa, sintético | 0,1213 | 0,2329 | 0,6643 |
 
----
+En ambos conjuntos, el grupo de extinción severa presenta mayor incertidumbre media. Esta comparación describe grupos de objetos. Para examinar el *explaining away* se estudia además cómo cambia una misma consulta al modificar la evidencia sobre el polvo.
 
-## Autores
+| Estado consultado en la auditoría sintética | Diferencia de probabilidad posterior (polvo severo menos bajo) |
+| --- | ---: |
+| `Temperatura_Intrinseca` = `Alta` | +0,4572 |
+| `Luminosidad_Pico` = `Muy_Alta` | +0,4029 |
+| `Tipo_Transitorio` = `SN_Ia` | +0,0787 |
 
-* **Anxo Grandal Lama**
-* **Hugo Martínez Estévez**
+### Figuras e informes
 
-*Grado en Inteligencia Artificial · Universidade de Vigo (UVigo)*
+| Conjunto | Matriz de confusión | Análisis del polvo | Métricas |
+| --- | --- | --- | --- |
+| Sintético | ![Matriz de confusión del benchmark sintético](docs/figures/confusion_matrix_normalized.png) | ![Análisis del polvo en el benchmark sintético](docs/figures/explaining_away_dust_analysis.png) | [JSON sintético](reports/evaluation_metrics.json) |
+| Real | ![Matriz de confusión del catálogo real](docs/figures/confusion_matrix_normalized_real.png) | ![Análisis del polvo en el catálogo real](docs/figures/explaining_away_dust_analysis_real.png) | [JSON real](reports/evaluation_metrics_real.json) |
+
