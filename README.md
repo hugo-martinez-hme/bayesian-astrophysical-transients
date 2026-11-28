@@ -35,7 +35,7 @@ A fotometría fija, aportar evidencia sobre el polvo puede cambiar la probabilid
 Sea $T$ la clase del objeto, $e$ la evidencia ya disponible y $X_i$ un observable pendiente. El planificador compara la incertidumbre actual con la entropía posterior esperada tras medir cada observable:
 
 $$
-\operatorname{IG}(X_i \mid e) = H(T \mid e) - \sum_x P(X_i=x \mid e)\,H(T \mid e, X_i=x).
+IG(X_i \mid e) = H(T \mid e) - \sum_x P(X_i=x \mid e)\,H(T \mid e, X_i=x).
 $$
 
 La suma recorre los posibles resultados de la medición. Con logaritmos en base dos, la ganancia se expresa en bits. El sistema recomienda el observable con mayor reducción esperada de entropía. El resultado del diagnóstico expone estas ganancias en el campo `ganancia_info_ig`.
