@@ -2,7 +2,7 @@
 
 Sistema probabilístico que clasifica alertas astronómicas mediante una **red bayesiana causal de 12 nodos y 18 aristas**. A partir de las observaciones disponibles, estima la probabilidad de cada clase, infiere propiedades físicas latentes y recomienda qué medir a continuación para reducir la incertidumbre del diagnóstico.
 
-El sistema se ha evaluado en un benchmark sintético con ruido instrumental y en un catálogo de **185 objetos reales**, con una media de **2,93 observables disponibles de un total de siete**.
+El sistema se ha evaluado en un benchmark sintético de 300 objetos con ruido instrumental y en un catálogo de **185 objetos reales**, con una media de **2,93 observables disponibles de un total de siete**.
 
 Proyecto de **Anxo Grandal Lama** y **Hugo Martínez Estévez** para la asignatura **Razonamiento con Incertidumbre (RAIN)** del Grado en Inteligencia Artificial de la **Universidade de Vigo**.
 
@@ -103,11 +103,9 @@ Las rutas son relativas a la raíz del repositorio (`.`).
 
 ## Instalación
 
-Requiere **Python 3.11 o posterior**. Para una instalación nueva:
+El entorno de referencia utilizado durante el desarrollo es **Python 3.14.10**. La compatibilidad con otras versiones no se ha verificado. Para una copia local del proyecto:
 
 ```bash
-git clone https://github.com/hugo-martinez-hme/bayesian-astrophysical-transients.git
-cd bayesian-astrophysical-transients
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -147,7 +145,7 @@ PYTHONPATH=. python verificar_modelo.py
 PYTHONPATH=. python -m unittest discover -s tests -v
 ```
 
-Los casos oficiales abarcan CP-01 a CP-04. La suite incluye una prueba de regresión que verifica el rechazo de datos corruptos al habilitar la evidencia parcial.
+Los casos oficiales abarcan CP-01 a CP-04. La suite verifica el rechazo de datos corruptos al habilitar la evidencia parcial. En CP-04, la parametrización del anexo A prioriza la curva de luz (0,5183 bits), seguida de rayos X (0,1016) y anchura de líneas (0,0626); el orden secundario difiere de la previsión de diseño.
 
 ## Evaluación y resultados
 
@@ -160,6 +158,18 @@ Los casos oficiales abarcan CP-01 a CP-04. La suite incluye una prueba de regres
 La exactitud resume la proporción de aciertos. El F1 macro asigna el mismo peso a cada clase. El Brier evalúa el vector completo de probabilidades predichas y mejora al disminuir. Con cuatro clases y la suma de errores cuadrados por objeto, una predicción uniforme obtiene 0,7500.
 
 En el catálogo real, **48 de las 50 estrellas variables se clasificaron como AGN**. En esos 48 casos, el planificador priorizó la ubicación galáctica o la emisión de rayos X. Esa recomendación cuantifica el valor esperado de la medida dentro del modelo. Determinar cuántos diagnósticos cambiarían requiere incorporar el resultado de la observación.
+
+### Alcance y limitaciones de la evaluación
+
+Las CPT son supuestos de diseño, no probabilidades aprendidas de un conjunto de entrenamiento. El benchmark sintético utiliza distribuciones y reglas de generación específicas de cada clase; su resultado no estima el rendimiento en una población astronómica independiente.
+
+La muestra real es un conjunto de conveniencia con selección por clase y fuente. Las supernovas proceden de ZTF BTS, los AGN de un cruce XMM–SDSS con selección previa por rayos X y las estrellas variables de etiquetas del clasificador ALeRCE (no confirmaciones espectroscópicas independientes). Los 35 AGN son los únicos objetos con flujo de rayos X disponible, y todos se discretizan como emisión intensa. Las diferencias de disponibilidad, selección y reglas de extracción de curva de luz pueden influir en el resultado. No es una validación independiente sobre una población representativa.
+
+Ningún objeto real dispone de morfología anfitriona, radio galactocéntrico ni anchura de líneas. El modelo recibe una media de 2,93 de siete observables; el E(B-V) se utiliza para estratificar el análisis, no como evidencia directa del diagnóstico. El polvo procede de estimaciones de línea de visión de distintos catálogos y no equivale necesariamente a la extinción local de la fuente. Los umbrales de estratificación de `config.json` (0,10 y 0,50) difieren de los usados en los metadatos de muestreo (0,15 y 0,50). Por ello los recuentos por grupo no son intercambiables.
+
+La conversión de flujo a luminosidad utiliza una aproximación de distancia basada en la ley de Hubble; no es una cosmología de precisión a corrimientos al rojo altos. Las magnitudes aparentes tampoco separan por sí solas distancia y luminosidad intrínseca. Las etiquetas de curva de luz y el color extraídos de los catálogos son aproximaciones, no medidas simultáneas ni caracterizaciones físicas completas.
+
+La ganancia de información expresa utilidad esperada bajo el modelo, sin costes, disponibilidad instrumental ni validación prospectiva. Un Brier menor que el uniforme tampoco demuestra por sí solo calibración. La sensibilidad al polvo es una comparación de distribuciones condicionadas, no una intervención causal ni un contrafactual individual (la clave histórica `photometric_collider_counterfactual` se mantiene en los JSON por compatibilidad).
 
 ### Auditoría del polvo
 
