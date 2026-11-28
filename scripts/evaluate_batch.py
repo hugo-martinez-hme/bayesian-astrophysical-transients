@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from scripts.calibration import compute_top_label_calibration, plot_top_label_calibration
 from src.controller.real_data_loader import RealDataLoader, TransientRecord
 from src.model.dtos import VALID_STATES
 from src.model.transient_model import TransientModel
@@ -107,7 +108,7 @@ def evaluate_explaining_away(
 
     1) Estratifica precisión, entropía posterior y $P(\\text{Extincion\_Polvo}=\\text{Severa} \\mid E)$
        por severidad real de polvo $E(B-V)$.
-    2) Realiza un análisis contrafactual exacto sobre los objetos con evidencia fotométrica
+    2) Realiza un análisis de sensibilidad condicional exacto sobre los objetos con evidencia fotométrica
        enrojecida (`Color_Observado == 'Rojo'`) o atenuada (`Magnitud_Aparente == 'Debil'`),
        midiendo el desplazamiento probabilístico $\\Delta P_{\\text{EA}}$ en la temperatura
        intrínseca y en la hipótesis `SN_Ia` al condicionar sobre polvo `Severa` vs `Baja`.
@@ -133,7 +134,7 @@ def evaluate_explaining_away(
             "mean_inferred_p_dust_severa": round(mean_p_dust_severe, 4),
         }
 
-    # Contrafactual sobre colisionadores fotométricos:
+    # Sensibilidad condicional sobre colisionadores fotométricos:
     # Temperatura_Intrinseca -> Color_Observado <- Extincion_Polvo
     # Luminosidad_Pico       -> Magnitud_Aparente <- Extincion_Polvo
     delta_temp_alta: List[float] = []
@@ -383,23 +384,27 @@ def run_evaluation(
     records = loader.load_dataset_csv(
         dataset_path,
         allow_missing_sensors=allow_missing_sensors,
+        drop_invalid=False,
     )
+    if any(rec.true_class is None for rec in records):
+        raise ValueError("El benchmark exige una etiqueta válida para cada registro.")
+    if len({rec.object_id for rec in records}) != len(records):
+        raise ValueError("El benchmark contiene identificadores de objeto duplicados.")
 
     model = TransientModel()
     y_true: List[str] = []
     y_pred: List[str] = []
     brier_scores: List[float] = []
+    confidences: List[float] = []
     prediction_details: List[Dict[str, Any]] = []
     obs_counts: List[int] = []
 
     logger.info("Ejecutando VariableElimination sobre %d transitorios...", len(records))
     for rec in records:
-        if rec.true_class is None:
-            continue
-
         result = model.inferir(rec.alert)
         y_true.append(rec.true_class)
         y_pred.append(result.clase_predicha)
+        confidences.append(result.confianza)
         obs_counts.append(len(rec.alert.to_evidence_dict()))
 
         # Brier Score multiclase: sum_c (p_c - y_c)^2
@@ -450,6 +455,18 @@ def run_evaluation(
     ea_fig = figures_dir / f"explaining_away_dust_analysis{output_suffix}.png"
     plot_confusion_matrix(cm_raw, cm_norm, CLASSES, cm_fig)
     plot_explaining_away_summary(ea_analysis, ea_fig)
+
+    calibration = compute_top_label_calibration(
+        confidences, [yt == yp for yt, yp in zip(y_true, y_pred)]
+    )
+    calibration["dataset"] = dataset_path.name
+    calibration_file = reports_dir / f"calibration_metrics{output_suffix}.json"
+    with calibration_file.open("w", encoding="utf-8") as fh:
+        json.dump(calibration, fh, indent=4, ensure_ascii=False)
+    plot_top_label_calibration(
+        calibration, figures_dir / f"calibration_reliability{output_suffix}.png",
+        dataset_path.stem,
+    )
 
     logger.info(
         "Benchmarking completado | Accuracy=%.4f | Brier=%.4f | Reporte=%s",

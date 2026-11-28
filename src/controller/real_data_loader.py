@@ -102,8 +102,6 @@ class RealDataLoader:
     def _clean_optional(value: Any) -> Any:
         if value is None:
             return None
-        if isinstance(value, float) and (np.isnan(value) or np.isinf(value)):
-            return None
         if pd.isna(value):
             return None
         if isinstance(value, str) and not value.strip():
@@ -195,6 +193,8 @@ class RealDataLoader:
                     if opt_col in df.columns and opt_col != "true_class":
                         cleaned = self._clean_optional(row[opt_col])
                         if cleaned is not None:
+                            if opt_col in ("r_kpc", "g_minus_r"):
+                                cleaned = self._parse_finite_float(cleaned, opt_col)
                             payload[opt_col] = cleaned
 
                 dust_ebv = float(payload["dust_extinction_ebv"])

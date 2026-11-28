@@ -15,3 +15,6 @@ __pycache__/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Metadatos de archivos descargados en Windows/WSL
+*:Zone.Identifier

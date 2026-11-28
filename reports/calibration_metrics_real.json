@@ -1,0 +1,81 @@
+{
+    "n_evaluated": 185,
+    "n_bins": 10,
+    "mean_confidence": 0.7545456569346578,
+    "accuracy": 0.5945945945945946,
+    "confidence_minus_accuracy": 0.15995106234006318,
+    "expected_calibration_error": 0.2576438100363343,
+    "bins": [
+        {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_confidence": null,
+            "accuracy": null
+        },
+        {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_confidence": null,
+            "accuracy": null
+        },
+        {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "mean_confidence": null,
+            "accuracy": null
+        },
+        {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 3,
+            "mean_confidence": 0.35356162048518297,
+            "accuracy": 0.6666666666666666
+        },
+        {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 7,
+            "mean_confidence": 0.4350543240492862,
+            "accuracy": 0.8571428571428571
+        },
+        {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 10,
+            "mean_confidence": 0.5602679576906905,
+            "accuracy": 0.2
+        },
+        {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 37,
+            "mean_confidence": 0.6629577633222102,
+            "accuracy": 0.0
+        },
+        {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 67,
+            "mean_confidence": 0.7815082384584485,
+            "accuracy": 0.6716417910447762
+        },
+        {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 34,
+            "mean_confidence": 0.8193339914204228,
+            "accuracy": 0.9705882352941176
+        },
+        {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 27,
+            "mean_confidence": 0.9309021073434087,
+            "accuracy": 0.8148148148148148
+        }
+    ],
+    "dataset": "real_ztf_catalog.csv"
+}
