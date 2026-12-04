@@ -13,6 +13,30 @@ Developed jointly by **Anxo Grandal Lama and Hugo Martínez Estévez** for the *
 - Multi-catalogue data integration, configurable discretization, strict input validation, and reproducible evaluation on frozen synthetic and real datasets.
 - A console interface, a Streamlit dashboard, and automated mathematical and experimental regression tests.
 
+## Interactive dashboard
+
+The Streamlit dashboard provides an observatory-inspired workspace for probabilistic diagnosis, exploration of causal dependencies and active observation planning.
+
+![RAIN Observatory dashboard](docs/figures/dashboard_home.png)
+
+### Diagnosis and observation planning
+
+Explore posterior class probabilities, inspect latent physical properties and rank missing observations by their expected information gain.
+
+![Diagnostic workspace](docs/figures/dashboard_diagnosis.png)
+
+### Bayesian network explorer
+
+Inspect the network structure, distinguish observed and unobserved variables, explore node dependencies and examine conditional probability distributions.
+
+![Bayesian network explorer](docs/figures/dashboard_network.png)
+
+Run the dashboard locally:
+
+```bash
+PYTHONPATH=. python -m streamlit run src/view/dashboard.py
+```
+
 ## Probabilistic model
 
 The target variable, `Tipo_Transitorio`, has four states: `SN_Ia` (Type Ia supernova), `SN_II` (Type II supernova), `AGN` (active galactic nucleus), and `Variable_Estelar` (variable star).
