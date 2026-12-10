@@ -1,0 +1,24 @@
+{
+  "source": "ALeRCE query_features; ZTF objects from frozen real_ztf_catalog.csv",
+  "queried_at_utc": "2026-12-10T17:59:32.617385+00:00",
+  "seed": 42,
+  "per_class": 5,
+  "counts_by_reference_class": {
+    "Variable_Estelar": {
+      "queried": 5,
+      "with_features": 5,
+      "with_candidate_period": 5
+    },
+    "SN_Ia": {
+      "queried": 5,
+      "with_features": 4,
+      "with_candidate_period": 4
+    },
+    "SN_II": {
+      "queried": 5,
+      "with_features": 5,
+      "with_candidate_period": 4
+    }
+  },
+  "interpretation": "Candidate periods are not validated periodicity; candidates also occur in supernovae. Multiple feature versions and missing values occur. AGN were not included. No model or CPT changes were made. Raw features are retained locally and excluded from distribution."
+}

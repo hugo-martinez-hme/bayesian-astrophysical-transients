@@ -202,3 +202,27 @@ tests/            # Unit, mathematical and experimental regression tests
 ## Authorship and academic context
 
 This is a collaborative coursework project by Anxo Grandal Lama and Hugo Martínez Estévez. The architecture and design documentation, implementation and experiments should be credited to the project team unless individual contributions are separately established. The original academic design documents remain in Spanish. No third-party data or software is relicensed by this README; consult the respective sources for reuse conditions.
+
+## Observational Evidence Audit
+
+The final evaluation includes exploratory ablation
+experiments on the frozen synthetic and real catalogues.
+Selected observables are withheld without changing the
+Bayesian network, its CPTs, or the evaluated objects.
+
+Run the audit from the repository root:
+
+    PYTHONPATH=. python scripts/audit_observational_evidence.py
+
+Results are stored in reports/evidence_audit.json.
+
+An optional ALeRCE periodicity feasibility study is
+available through scripts/periodicity_pilot.py.
+It requires network access. The aggregate results are
+provided in reports/periodicity_pilot_summary.json.
+Raw external feature responses are excluded from
+distribution.
+
+These experiments identify model limitations; they do
+not establish an independently validated improvement
+in predictive performance.
