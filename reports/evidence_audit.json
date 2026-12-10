@@ -1,0 +1,1828 @@
+{
+  "scope": "Exploratory evidence masking; unchanged CPTs and frozen catalogues. No new measurements or independent validation.",
+  "classes": [
+    "SN_Ia",
+    "SN_II",
+    "AGN",
+    "Variable_Estelar"
+  ],
+  "masks": {
+    "original": [
+      "Anchura_Lineas",
+      "Color_Observado",
+      "Emision_RayosX",
+      "Forma_Curva_Luz",
+      "Galaxia_Anfitriona",
+      "Magnitud_Aparente",
+      "Ubicacion_Galactica"
+    ],
+    "photometry_and_temporal_only": [
+      "Color_Observado",
+      "Forma_Curva_Luz",
+      "Magnitud_Aparente"
+    ],
+    "photometry_only": [
+      "Color_Observado",
+      "Magnitud_Aparente"
+    ],
+    "without_temporal": [
+      "Anchura_Lineas",
+      "Color_Observado",
+      "Emision_RayosX",
+      "Galaxia_Anfitriona",
+      "Magnitud_Aparente",
+      "Ubicacion_Galactica"
+    ],
+    "without_magnitude": [
+      "Anchura_Lineas",
+      "Color_Observado",
+      "Emision_RayosX",
+      "Forma_Curva_Luz",
+      "Galaxia_Anfitriona",
+      "Ubicacion_Galactica"
+    ],
+    "without_color": [
+      "Anchura_Lineas",
+      "Emision_RayosX",
+      "Forma_Curva_Luz",
+      "Galaxia_Anfitriona",
+      "Magnitud_Aparente",
+      "Ubicacion_Galactica"
+    ],
+    "without_xray": [
+      "Anchura_Lineas",
+      "Color_Observado",
+      "Forma_Curva_Luz",
+      "Galaxia_Anfitriona",
+      "Magnitud_Aparente",
+      "Ubicacion_Galactica"
+    ]
+  },
+  "synthetic": {
+    "coverage_by_class": {
+      "SN_Ia": {
+        "n": 75,
+        "observed_counts": {
+          "Galaxia_Anfitriona": 50,
+          "Ubicacion_Galactica": 65,
+          "Color_Observado": 75,
+          "Magnitud_Aparente": 75,
+          "Emision_RayosX": 75,
+          "Anchura_Lineas": 75,
+          "Forma_Curva_Luz": 34
+        },
+        "mean_observed": 5.986666666666666
+      },
+      "SN_II": {
+        "n": 75,
+        "observed_counts": {
+          "Galaxia_Anfitriona": 53,
+          "Ubicacion_Galactica": 49,
+          "Color_Observado": 75,
+          "Magnitud_Aparente": 75,
+          "Emision_RayosX": 75,
+          "Anchura_Lineas": 75,
+          "Forma_Curva_Luz": 34
+        },
+        "mean_observed": 5.8133333333333335
+      },
+      "AGN": {
+        "n": 75,
+        "observed_counts": {
+          "Galaxia_Anfitriona": 50,
+          "Ubicacion_Galactica": 62,
+          "Color_Observado": 75,
+          "Magnitud_Aparente": 75,
+          "Emision_RayosX": 75,
+          "Anchura_Lineas": 75,
+          "Forma_Curva_Luz": 27
+        },
+        "mean_observed": 5.8533333333333335
+      },
+      "Variable_Estelar": {
+        "n": 75,
+        "observed_counts": {
+          "Galaxia_Anfitriona": 50,
+          "Ubicacion_Galactica": 59,
+          "Color_Observado": 75,
+          "Magnitud_Aparente": 75,
+          "Emision_RayosX": 75,
+          "Anchura_Lineas": 75,
+          "Forma_Curva_Luz": 33
+        },
+        "mean_observed": 5.8933333333333335
+      }
+    },
+    "scenarios": {
+      "original": {
+        "n": 300,
+        "mean_observed": 5.886666666666667,
+        "accuracy": 0.7766666666666666,
+        "macro_f1": 0.7829932062886609,
+        "multiclass_brier_score": 0.3551928346663952,
+        "ece": 0.06737827411789724,
+        "recall_by_class": {
+          "SN_Ia": 0.72,
+          "SN_II": 0.9066666666666666,
+          "AGN": 0.6133333333333333,
+          "Variable_Estelar": 0.8666666666666667
+        },
+        "confusion_matrix": [
+          [
+            54,
+            19,
+            0,
+            2
+          ],
+          [
+            5,
+            68,
+            0,
+            2
+          ],
+          [
+            3,
+            26,
+            46,
+            0
+          ],
+          [
+            3,
+            7,
+            0,
+            65
+          ]
+        ]
+      },
+      "photometry_and_temporal_only": {
+        "n": 300,
+        "mean_observed": 2.4266666666666667,
+        "accuracy": 0.53,
+        "macro_f1": 0.5194113354313604,
+        "multiclass_brier_score": 0.5844034282839626,
+        "ece": 0.06131111415661447,
+        "recall_by_class": {
+          "SN_Ia": 0.6133333333333333,
+          "SN_II": 0.6533333333333333,
+          "AGN": 0.25333333333333335,
+          "Variable_Estelar": 0.6
+        },
+        "confusion_matrix": [
+          [
+            46,
+            20,
+            1,
+            8
+          ],
+          [
+            7,
+            49,
+            1,
+            18
+          ],
+          [
+            9,
+            25,
+            19,
+            22
+          ],
+          [
+            4,
+            18,
+            8,
+            45
+          ]
+        ]
+      },
+      "photometry_only": {
+        "n": 300,
+        "mean_observed": 2.0,
+        "accuracy": 0.4266666666666667,
+        "macro_f1": 0.37432948215390965,
+        "multiclass_brier_score": 0.7000353387466193,
+        "ece": 0.042283763876582045,
+        "recall_by_class": {
+          "SN_Ia": 0.49333333333333335,
+          "SN_II": 0.64,
+          "AGN": 0.0,
+          "Variable_Estelar": 0.5733333333333334
+        },
+        "confusion_matrix": [
+          [
+            37,
+            26,
+            0,
+            12
+          ],
+          [
+            5,
+            48,
+            0,
+            22
+          ],
+          [
+            14,
+            41,
+            0,
+            20
+          ],
+          [
+            0,
+            32,
+            0,
+            43
+          ]
+        ]
+      },
+      "without_temporal": {
+        "n": 300,
+        "mean_observed": 5.46,
+        "accuracy": 0.7366666666666667,
+        "macro_f1": 0.7415161336006686,
+        "multiclass_brier_score": 0.41456066392071017,
+        "ece": 0.08105076600744437,
+        "recall_by_class": {
+          "SN_Ia": 0.6666666666666666,
+          "SN_II": 0.9333333333333333,
+          "AGN": 0.52,
+          "Variable_Estelar": 0.8266666666666667
+        },
+        "confusion_matrix": [
+          [
+            50,
+            23,
+            0,
+            2
+          ],
+          [
+            2,
+            70,
+            1,
+            2
+          ],
+          [
+            7,
+            29,
+            39,
+            0
+          ],
+          [
+            2,
+            11,
+            0,
+            62
+          ]
+        ]
+      },
+      "without_magnitude": {
+        "n": 300,
+        "mean_observed": 4.886666666666667,
+        "accuracy": 0.7433333333333333,
+        "macro_f1": 0.7501089088117516,
+        "multiclass_brier_score": 0.37930537856235974,
+        "ece": 0.11058550152149448,
+        "recall_by_class": {
+          "SN_Ia": 0.6933333333333334,
+          "SN_II": 0.88,
+          "AGN": 0.5866666666666667,
+          "Variable_Estelar": 0.8133333333333334
+        },
+        "confusion_matrix": [
+          [
+            52,
+            20,
+            0,
+            3
+          ],
+          [
+            8,
+            66,
+            0,
+            1
+          ],
+          [
+            3,
+            27,
+            44,
+            1
+          ],
+          [
+            6,
+            8,
+            0,
+            61
+          ]
+        ]
+      },
+      "without_color": {
+        "n": 300,
+        "mean_observed": 4.886666666666667,
+        "accuracy": 0.7733333333333333,
+        "macro_f1": 0.7812113779974267,
+        "multiclass_brier_score": 0.3552227304083371,
+        "ece": 0.09564916109093026,
+        "recall_by_class": {
+          "SN_Ia": 0.7066666666666667,
+          "SN_II": 0.9066666666666666,
+          "AGN": 0.6266666666666667,
+          "Variable_Estelar": 0.8533333333333334
+        },
+        "confusion_matrix": [
+          [
+            53,
+            21,
+            0,
+            1
+          ],
+          [
+            5,
+            68,
+            0,
+            2
+          ],
+          [
+            3,
+            25,
+            47,
+            0
+          ],
+          [
+            3,
+            8,
+            0,
+            64
+          ]
+        ]
+      },
+      "without_xray": {
+        "n": 300,
+        "mean_observed": 4.886666666666667,
+        "accuracy": 0.63,
+        "macro_f1": 0.6118103351799004,
+        "multiclass_brier_score": 0.4945443852615703,
+        "ece": 0.09949562859755937,
+        "recall_by_class": {
+          "SN_Ia": 0.7333333333333333,
+          "SN_II": 0.7466666666666667,
+          "AGN": 0.26666666666666666,
+          "Variable_Estelar": 0.7733333333333333
+        },
+        "confusion_matrix": [
+          [
+            55,
+            16,
+            1,
+            3
+          ],
+          [
+            11,
+            56,
+            2,
+            6
+          ],
+          [
+            24,
+            25,
+            20,
+            6
+          ],
+          [
+            3,
+            12,
+            2,
+            58
+          ]
+        ]
+      }
+    },
+    "variable_star_patterns": [
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 5,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.06917843674924352,
+          "SN_II": 0.2606625632803005,
+          "AGN": 7.318330494623163e-05,
+          "Variable_Estelar": 0.6700858166655098
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 4,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.03424199812653411,
+          "SN_II": 0.24710201723785016,
+          "AGN": 1.6818439392825442e-05,
+          "Variable_Estelar": 0.7186391661962228
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 4,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.06195750013303996,
+          "SN_II": 0.25356342107170826,
+          "AGN": 0.00010733662436107103,
+          "Variable_Estelar": 0.6843717421708907
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 3,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.005365668468973686,
+          "SN_II": 0.024664915641242662,
+          "AGN": 0.00011139159010473724,
+          "Variable_Estelar": 0.9698580242996789
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 3,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.002491008915921646,
+          "SN_II": 0.02193008702318917,
+          "AGN": 2.4009834763651906e-05,
+          "Variable_Estelar": 0.9755548942261255
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil"
+        },
+        "n": 3,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.06047154433488866,
+          "SN_II": 0.1970828159078827,
+          "AGN": 0.0065372359699841275,
+          "Variable_Estelar": 0.7359084037872444
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 2,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.04580599183656672,
+          "SN_II": 0.1731074421464906,
+          "AGN": 0.000561868208662621,
+          "Variable_Estelar": 0.78052469780828
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Magnitud_Aparente": "Debil"
+        },
+        "n": 2,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.07978437599013749,
+          "SN_II": 0.2631658163657948,
+          "AGN": 0.006653614678356068,
+          "Variable_Estelar": 0.6503961929657117
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Debil"
+        },
+        "n": 2,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.004064152843613129,
+          "SN_II": 0.014629959509611724,
+          "AGN": 0.01174591216061231,
+          "Variable_Estelar": 0.9695599754861628
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 2,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.004713689659837467,
+          "SN_II": 0.023534316166736905,
+          "AGN": 0.00016025158232752464,
+          "Variable_Estelar": 0.971591742591098
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Eliptica",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 2,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.20378836255126323,
+          "SN_II": 0.015124698090623926,
+          "AGN": 0.0034650557754961186,
+          "Variable_Estelar": 0.7776218835826167
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Anchas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Halo"
+        },
+        "n": 1,
+        "prediction": "SN_Ia",
+        "posterior": {
+          "SN_Ia": 0.5249751194937274,
+          "SN_II": 0.13192940742498388,
+          "AGN": 7.222154461768215e-05,
+          "Variable_Estelar": 0.343023251536671
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Eliptica",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Halo"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.0032973912197108183,
+          "SN_II": 0.00022378295955098005,
+          "AGN": 0.00013854828722481715,
+          "Variable_Estelar": 0.9963402775335133
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.004619677878481197,
+          "SN_II": 0.020633905569235146,
+          "AGN": 0.00012567741860016043,
+          "Variable_Estelar": 0.9746207391336836
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.02428110544009692,
+          "SN_II": 0.07828442687199379,
+          "AGN": 0.0008965305980930642,
+          "Variable_Estelar": 0.8965379370898161
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.11913512164705431,
+          "SN_II": 0.4203003428815979,
+          "AGN": 6.51629511535381e-05,
+          "Variable_Estelar": 0.46049937252019424
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.1985274029260111,
+          "SN_II": 0.3972061073730498,
+          "AGN": 0.0003830088813293876,
+          "Variable_Estelar": 0.4038834808196098
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.01163885944247239,
+          "SN_II": 0.030062769876610655,
+          "AGN": 0.0004257304996935547,
+          "Variable_Estelar": 0.9578726401812235
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.002235234055074295,
+          "SN_II": 0.008647483878106614,
+          "AGN": 0.00015173762656058262,
+          "Variable_Estelar": 0.9889655444402585
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Meseta",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Halo"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.0747498767474671,
+          "SN_II": 0.38875505581145325,
+          "AGN": 0.0002907301571931441,
+          "Variable_Estelar": 0.5362043372838865
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.04111481260814563,
+          "SN_II": 0.08941048123671418,
+          "AGN": 8.808170568958976e-05,
+          "Variable_Estelar": 0.8693866244494507
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Halo"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.007447911178528796,
+          "SN_II": 0.00450194467394958,
+          "AGN": 0.0001281123042442519,
+          "Variable_Estelar": 0.9879220318432774
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.14201738752829585,
+          "SN_II": 0.22300089856415134,
+          "AGN": 0.0002675091538457257,
+          "Variable_Estelar": 0.6347142047537071
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.019615248969836043,
+          "SN_II": 0.08169457465022709,
+          "AGN": 1.9510416774263533e-05,
+          "Variable_Estelar": 0.8986706659631627
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Halo"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.003979672708156991,
+          "SN_II": 0.006201789076557129,
+          "AGN": 4.278423075265726e-05,
+          "Variable_Estelar": 0.9897757539845332
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Ausentes",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.03639197392057767,
+          "SN_II": 0.08595685719154077,
+          "AGN": 0.00012767497621845957,
+          "Variable_Estelar": 0.8775234939116631
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Azul",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Halo"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.008068054938118425,
+          "SN_II": 0.005493980011085479,
+          "AGN": 0.00022031370288684056,
+          "Variable_Estelar": 0.9862176513479092
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Decaimiento_Rapido",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Intermedia"
+        },
+        "n": 1,
+        "prediction": "SN_Ia",
+        "posterior": {
+          "SN_Ia": 0.6956608188918589,
+          "SN_II": 0.21936997204543865,
+          "AGN": 0.0011450438152799823,
+          "Variable_Estelar": 0.08382416524742235
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Eliptica",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.12524679342947576,
+          "SN_II": 0.009323081495564862,
+          "AGN": 0.02469268747713191,
+          "Variable_Estelar": 0.8407374375978275
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.008434833810373223,
+          "SN_II": 0.048568096595552196,
+          "AGN": 0.0001261574906879849,
+          "Variable_Estelar": 0.9428709121033866
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.003933429287458391,
+          "SN_II": 0.04337656672068184,
+          "AGN": 2.731449528308356e-05,
+          "Variable_Estelar": 0.9526626894965766
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.007421131492196202,
+          "SN_II": 0.04641191396635844,
+          "AGN": 0.00018176882960308568,
+          "Variable_Estelar": 0.9459851857118422
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.04072307517271229,
+          "SN_II": 0.16715478459246702,
+          "AGN": 0.0008180229845866258,
+          "Variable_Estelar": 0.7913041172502342
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Eliptica",
+          "Magnitud_Aparente": "Debil"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.1488473952109278,
+          "SN_II": 0.00866365066552299,
+          "AGN": 0.020487608687534825,
+          "Variable_Estelar": 0.8220013454360144
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.07602225656318778,
+          "SN_II": 0.30338186491207664,
+          "AGN": 0.005108388482837064,
+          "Variable_Estelar": 0.6154874900418985
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.08298403559212292,
+          "SN_II": 0.40182388691303145,
+          "AGN": 6.550882654672201e-05,
+          "Variable_Estelar": 0.5151265686682989
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "SN_II",
+        "posterior": {
+          "SN_Ia": 0.19668492327586845,
+          "SN_II": 0.6189994178545755,
+          "AGN": 0.00012601820905551786,
+          "Variable_Estelar": 0.1841896406605005
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Intermedia"
+        },
+        "n": 1,
+        "prediction": "SN_II",
+        "posterior": {
+          "SN_Ia": 0.11799746276298836,
+          "SN_II": 0.5940117237855999,
+          "AGN": 0.002370656648793671,
+          "Variable_Estelar": 0.2856201568026181
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.07496622330982843,
+          "SN_II": 0.3942680907611017,
+          "AGN": 9.691336499441578e-05,
+          "Variable_Estelar": 0.5306687725640755
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Magnitud_Aparente": "Intermedia"
+        },
+        "n": 1,
+        "prediction": "SN_II",
+        "posterior": {
+          "SN_Ia": 0.24013412705387477,
+          "SN_II": 0.4556594543169677,
+          "AGN": 0.011237919563251113,
+          "Variable_Estelar": 0.2929684990659064
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "SN_II",
+        "posterior": {
+          "SN_Ia": 0.1822421295429821,
+          "SN_II": 0.6229493683858744,
+          "AGN": 0.00019121580503563115,
+          "Variable_Estelar": 0.19461728626610778
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Neutro",
+          "Emision_RayosX": "Nula",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Halo"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.3738836987468602,
+          "SN_II": 0.1003744684968884,
+          "AGN": 0.00037169881707728924,
+          "Variable_Estelar": 0.5253701339391741
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Decaimiento_Rapido",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.38783733715563273,
+          "SN_II": 0.1617613106300567,
+          "AGN": 0.0017147599972641518,
+          "Variable_Estelar": 0.4486865922170463
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Decaimiento_Rapido",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "SN_Ia",
+        "posterior": {
+          "SN_Ia": 0.4161189577113909,
+          "SN_II": 0.20067178184978873,
+          "AGN": 1.804803624119061e-05,
+          "Variable_Estelar": 0.38319121240257914
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Decaimiento_Rapido",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Halo"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.09018399992356654,
+          "SN_II": 0.032081259512191325,
+          "AGN": 1.7434134410797457e-05,
+          "Variable_Estelar": 0.8777173064298314
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Debil"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.002238746001830486,
+          "SN_II": 0.017404597701964876,
+          "AGN": 0.0022516298196408237,
+          "Variable_Estelar": 0.9781050264765638
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Intermedia"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.009589804859296265,
+          "SN_II": 0.05320121316467369,
+          "AGN": 0.006844696991256292,
+          "Variable_Estelar": 0.9303642849847737
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.02103660995657065,
+          "SN_II": 0.07559076142585003,
+          "AGN": 0.0006186207097793318,
+          "Variable_Estelar": 0.9027540079078
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Meseta",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "SN_II",
+        "posterior": {
+          "SN_Ia": 0.020495882493815912,
+          "SN_II": 0.915891739090795,
+          "AGN": 1.0508846240359342e-05,
+          "Variable_Estelar": 0.0636018695691487
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Forma_Curva_Luz": "Meseta",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "SN_II",
+        "posterior": {
+          "SN_Ia": 0.029592489282979594,
+          "SN_II": 0.951323986332097,
+          "AGN": 1.31024188607217e-05,
+          "Variable_Estelar": 0.01907042196606268
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Espiral",
+          "Magnitud_Aparente": "Intermedia",
+          "Ubicacion_Galactica": "Brazo_Espiral"
+        },
+        "n": 1,
+        "prediction": "SN_II",
+        "posterior": {
+          "SN_Ia": 0.1765493004618022,
+          "SN_II": 0.4726147314098597,
+          "AGN": 0.00015913062174592788,
+          "Variable_Estelar": 0.35067683750659207
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Debil"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.032447165367145155,
+          "SN_II": 0.20665542107786358,
+          "AGN": 0.0016617598141248494,
+          "Variable_Estelar": 0.7592356537408664
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Galaxia_Anfitriona": "Irregular",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Halo"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.009367008500557017,
+          "SN_II": 0.02568255610893496,
+          "AGN": 4.377986263275511e-05,
+          "Variable_Estelar": 0.9649066555278754
+        }
+      },
+      {
+        "evidence": {
+          "Anchura_Lineas": "Estrechas",
+          "Color_Observado": "Rojo",
+          "Emision_RayosX": "Nula",
+          "Magnitud_Aparente": "Debil",
+          "Ubicacion_Galactica": "Halo"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.02810805037028347,
+          "SN_II": 0.012619655258276179,
+          "AGN": 0.00011913275443169741,
+          "Variable_Estelar": 0.9591531616170087
+        }
+      }
+    ]
+  },
+  "real": {
+    "coverage_by_class": {
+      "SN_Ia": {
+        "n": 50,
+        "observed_counts": {
+          "Galaxia_Anfitriona": 0,
+          "Ubicacion_Galactica": 0,
+          "Color_Observado": 49,
+          "Magnitud_Aparente": 50,
+          "Emision_RayosX": 0,
+          "Anchura_Lineas": 0,
+          "Forma_Curva_Luz": 48
+        },
+        "mean_observed": 2.94
+      },
+      "SN_II": {
+        "n": 50,
+        "observed_counts": {
+          "Galaxia_Anfitriona": 0,
+          "Ubicacion_Galactica": 0,
+          "Color_Observado": 49,
+          "Magnitud_Aparente": 50,
+          "Emision_RayosX": 0,
+          "Anchura_Lineas": 0,
+          "Forma_Curva_Luz": 41
+        },
+        "mean_observed": 2.8
+      },
+      "AGN": {
+        "n": 35,
+        "observed_counts": {
+          "Galaxia_Anfitriona": 0,
+          "Ubicacion_Galactica": 0,
+          "Color_Observado": 35,
+          "Magnitud_Aparente": 35,
+          "Emision_RayosX": 35,
+          "Anchura_Lineas": 0,
+          "Forma_Curva_Luz": 0
+        },
+        "mean_observed": 3.0
+      },
+      "Variable_Estelar": {
+        "n": 50,
+        "observed_counts": {
+          "Galaxia_Anfitriona": 0,
+          "Ubicacion_Galactica": 0,
+          "Color_Observado": 50,
+          "Magnitud_Aparente": 50,
+          "Emision_RayosX": 0,
+          "Anchura_Lineas": 0,
+          "Forma_Curva_Luz": 50
+        },
+        "mean_observed": 3.0
+      }
+    },
+    "scenarios": {
+      "original": {
+        "n": 185,
+        "mean_observed": 2.9297297297297296,
+        "accuracy": 0.5945945945945946,
+        "macro_f1": 0.5263076920349062,
+        "multiclass_brier_score": 0.5174546570675991,
+        "ece": 0.2576438100363343,
+        "recall_by_class": {
+          "SN_Ia": 0.94,
+          "SN_II": 0.52,
+          "AGN": 1.0,
+          "Variable_Estelar": 0.04
+        },
+        "confusion_matrix": [
+          [
+            47,
+            3,
+            0,
+            0
+          ],
+          [
+            24,
+            26,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            0,
+            0,
+            48,
+            2
+          ]
+        ]
+      },
+      "photometry_and_temporal_only": {
+        "n": 185,
+        "mean_observed": 2.7405405405405405,
+        "accuracy": 0.40540540540540543,
+        "macro_f1": 0.32775724726944244,
+        "multiclass_brier_score": 0.6821303033689291,
+        "ece": 0.27166854038371874,
+        "recall_by_class": {
+          "SN_Ia": 0.94,
+          "SN_II": 0.52,
+          "AGN": 0.0,
+          "Variable_Estelar": 0.04
+        },
+        "confusion_matrix": [
+          [
+            47,
+            3,
+            0,
+            0
+          ],
+          [
+            24,
+            26,
+            0,
+            0
+          ],
+          [
+            2,
+            31,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            48,
+            2
+          ]
+        ]
+      },
+      "photometry_only": {
+        "n": 185,
+        "mean_observed": 1.9891891891891893,
+        "accuracy": 0.2648648648648649,
+        "macro_f1": 0.13917493007882023,
+        "multiclass_brier_score": 0.8102838746537059,
+        "ece": 0.16210723356397072,
+        "recall_by_class": {
+          "SN_Ia": 0.1,
+          "SN_II": 0.88,
+          "AGN": 0.0,
+          "Variable_Estelar": 0.0
+        },
+        "confusion_matrix": [
+          [
+            5,
+            45,
+            0,
+            0
+          ],
+          [
+            6,
+            44,
+            0,
+            0
+          ],
+          [
+            2,
+            31,
+            0,
+            2
+          ],
+          [
+            13,
+            37,
+            0,
+            0
+          ]
+        ]
+      },
+      "without_temporal": {
+        "n": 185,
+        "mean_observed": 2.1783783783783783,
+        "accuracy": 0.4540540540540541,
+        "macro_f1": 0.40878378378378377,
+        "multiclass_brier_score": 0.6456082283523757,
+        "ece": 0.13762841274128934,
+        "recall_by_class": {
+          "SN_Ia": 0.1,
+          "SN_II": 0.88,
+          "AGN": 1.0,
+          "Variable_Estelar": 0.0
+        },
+        "confusion_matrix": [
+          [
+            5,
+            45,
+            0,
+            0
+          ],
+          [
+            6,
+            44,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            13,
+            37,
+            0,
+            0
+          ]
+        ]
+      },
+      "without_magnitude": {
+        "n": 185,
+        "mean_observed": 1.9297297297297298,
+        "accuracy": 0.6378378378378379,
+        "macro_f1": 0.6093306805106674,
+        "multiclass_brier_score": 0.46323530882052566,
+        "ece": 0.12746431238069234,
+        "recall_by_class": {
+          "SN_Ia": 0.96,
+          "SN_II": 0.38,
+          "AGN": 1.0,
+          "Variable_Estelar": 0.32
+        },
+        "confusion_matrix": [
+          [
+            48,
+            2,
+            0,
+            0
+          ],
+          [
+            31,
+            19,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            0,
+            0,
+            34,
+            16
+          ]
+        ]
+      },
+      "without_color": {
+        "n": 185,
+        "mean_observed": 1.9405405405405405,
+        "accuracy": 0.5945945945945946,
+        "macro_f1": 0.5263076920349062,
+        "multiclass_brier_score": 0.5143129400788693,
+        "ece": 0.26104646368838164,
+        "recall_by_class": {
+          "SN_Ia": 0.94,
+          "SN_II": 0.52,
+          "AGN": 1.0,
+          "Variable_Estelar": 0.04
+        },
+        "confusion_matrix": [
+          [
+            47,
+            3,
+            0,
+            0
+          ],
+          [
+            24,
+            26,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            35,
+            0
+          ],
+          [
+            0,
+            0,
+            48,
+            2
+          ]
+        ]
+      },
+      "without_xray": {
+        "n": 185,
+        "mean_observed": 2.7405405405405405,
+        "accuracy": 0.40540540540540543,
+        "macro_f1": 0.32775724726944244,
+        "multiclass_brier_score": 0.6821303033689291,
+        "ece": 0.27166854038371874,
+        "recall_by_class": {
+          "SN_Ia": 0.94,
+          "SN_II": 0.52,
+          "AGN": 0.0,
+          "Variable_Estelar": 0.04
+        },
+        "confusion_matrix": [
+          [
+            47,
+            3,
+            0,
+            0
+          ],
+          [
+            24,
+            26,
+            0,
+            0
+          ],
+          [
+            2,
+            31,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            48,
+            2
+          ]
+        ]
+      }
+    },
+    "variable_star_patterns": [
+      {
+        "evidence": {
+          "Color_Observado": "Neutro",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Intermedia"
+        },
+        "n": 19,
+        "prediction": "AGN",
+        "posterior": {
+          "SN_Ia": 0.030296454965964167,
+          "SN_II": 0.08154492654352116,
+          "AGN": 0.6483138478638263,
+          "Variable_Estelar": 0.23984477062668835
+        }
+      },
+      {
+        "evidence": {
+          "Color_Observado": "Azul",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Intermedia"
+        },
+        "n": 9,
+        "prediction": "AGN",
+        "posterior": {
+          "SN_Ia": 0.034498905411159006,
+          "SN_II": 0.10585782642613696,
+          "AGN": 0.6882522273806764,
+          "Variable_Estelar": 0.17139104078202755
+        }
+      },
+      {
+        "evidence": {
+          "Color_Observado": "Rojo",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Brillante"
+        },
+        "n": 9,
+        "prediction": "AGN",
+        "posterior": {
+          "SN_Ia": 0.04418668218390472,
+          "SN_II": 0.04767740680090038,
+          "AGN": 0.668578231898111,
+          "Variable_Estelar": 0.23955767911708387
+        }
+      },
+      {
+        "evidence": {
+          "Color_Observado": "Rojo",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Intermedia"
+        },
+        "n": 7,
+        "prediction": "AGN",
+        "posterior": {
+          "SN_Ia": 0.019220312950190218,
+          "SN_II": 0.04741348535139268,
+          "AGN": 0.5660016491643943,
+          "Variable_Estelar": 0.36736455253402267
+        }
+      },
+      {
+        "evidence": {
+          "Color_Observado": "Azul",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Brillante"
+        },
+        "n": 3,
+        "prediction": "AGN",
+        "posterior": {
+          "SN_Ia": 0.0779248455064448,
+          "SN_II": 0.08040207457653212,
+          "AGN": 0.7973191381818848,
+          "Variable_Estelar": 0.04435394173513842
+        }
+      },
+      {
+        "evidence": {
+          "Color_Observado": "Azul",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Debil"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.01365903519846919,
+          "SN_II": 0.07421279928463416,
+          "AGN": 0.37908981811630904,
+          "Variable_Estelar": 0.5330383474005876
+        }
+      },
+      {
+        "evidence": {
+          "Color_Observado": "Neutro",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Brillante"
+        },
+        "n": 1,
+        "prediction": "AGN",
+        "posterior": {
+          "SN_Ia": 0.0747408049308363,
+          "SN_II": 0.06937012106765994,
+          "AGN": 0.7647985812229151,
+          "Variable_Estelar": 0.09109049277858858
+        }
+      },
+      {
+        "evidence": {
+          "Color_Observado": "Neutro",
+          "Forma_Curva_Luz": "Estocastica",
+          "Magnitud_Aparente": "Debil"
+        },
+        "n": 1,
+        "prediction": "Variable_Estelar",
+        "posterior": {
+          "SN_Ia": 0.010975086188222564,
+          "SN_II": 0.049453486276901305,
+          "AGN": 0.39624273697495394,
+          "Variable_Estelar": 0.5433286905599223
+        }
+      }
+    ]
+  }
+}
